@@ -7,6 +7,7 @@ import { SkillsMatrix } from './components/SkillsMatrix';
 import { OpenSourceShowcase } from './components/OpenSourceShowcase';
 import { Footer } from './components/Footer';
 import { CommandPalette } from './components/CommandPalette';
+import { PrintableResume } from './components/PrintableResume';
 import type { DomainId } from './data/resumeData';
 
 export function App() {
@@ -42,41 +43,45 @@ export function App() {
   };
 
   return (
-    <div className="min-h-screen blueprint-grid relative">
-      <Navbar
-        darkMode={darkMode}
-        onToggleTheme={() => setDarkMode((prev) => !prev)}
-        onOpenPalette={openPalette}
-      />
+    <>
+      <div className="screen-only min-h-screen blueprint-grid relative">
+        <Navbar
+          darkMode={darkMode}
+          onToggleTheme={() => setDarkMode((prev) => !prev)}
+          onOpenPalette={openPalette}
+        />
 
-      <main>
-        <Hero
-          onOpenTerminal={() => openPalette('terminal')}
+        <main>
+          <Hero
+            onOpenTerminal={() => openPalette('terminal')}
+            onSelectDomain={setActiveDomain}
+          />
+          <ArchitectureBlueprint />
+          <ExperienceTimeline
+            activeDomain={activeDomain}
+            onSelectDomain={setActiveDomain}
+          />
+          <SkillsMatrix
+            activeDomain={activeDomain}
+            onSelectDomain={setActiveDomain}
+          />
+          <OpenSourceShowcase />
+        </main>
+
+        <Footer />
+
+        <CommandPalette
+          isOpen={paletteOpen}
+          initialTab={paletteTab}
+          darkMode={darkMode}
+          onClose={() => setPaletteOpen(false)}
+          onToggleTheme={() => setDarkMode((prev) => !prev)}
           onSelectDomain={setActiveDomain}
         />
-        <ArchitectureBlueprint />
-        <ExperienceTimeline
-          activeDomain={activeDomain}
-          onSelectDomain={setActiveDomain}
-        />
-        <SkillsMatrix
-          activeDomain={activeDomain}
-          onSelectDomain={setActiveDomain}
-        />
-        <OpenSourceShowcase />
-      </main>
+      </div>
 
-      <Footer />
-
-      <CommandPalette
-        isOpen={paletteOpen}
-        initialTab={paletteTab}
-        darkMode={darkMode}
-        onClose={() => setPaletteOpen(false)}
-        onToggleTheme={() => setDarkMode((prev) => !prev)}
-        onSelectDomain={setActiveDomain}
-      />
-    </div>
+      <PrintableResume />
+    </>
   );
 }
 
