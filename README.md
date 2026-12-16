@@ -2,17 +2,18 @@
 
 > **Live Site:** [https://chadrothermel-dev.github.io/](https://chadrothermel-dev.github.io/)
 
-A modern, interactive portfolio and technical resume for **Chad Rothermel** — Enterprise Systems Architect & Senior Cloud, Infrastructure, and AI-Enabled Automation Engineer. Designed for hiring managers, engineering leaders, and technical interviewers to quickly inspect architecture depth, verified production metrics, and open-source work.
+A modern, interactive portfolio and technical resume for **Chad Rothermel** — Enterprise Systems Architect & Senior Cloud, Infrastructure, and AI-Enabled Automation Engineer. Designed for hiring managers, engineering leaders, and technical interviewers to quickly inspect architecture depth, verified production metrics, open-source tooling, and print/export an exact 1-page executive resume.
 
 ---
 
 ## Key Features
 
 - **Interactive Enterprise Architecture Blueprint** — Clickable SVG hybrid-cloud topology spanning Hybrid Cloud & Identity (Azure Arc, AWS, Entra ID, M365, Intune), IaC & AI Automation (Terraform, PowerShell, Ansible, Azure DevOps, Copilot Studio, Azure AI Foundry), Observability & SIEM (Cribl, Sentinel, Elastic, SolarWinds), Data Security & DR (Purview, CyberArk, Rubrik, Veeam), and Virtualization & HCI (Dell Apex, VMware vSphere, VxRail).
-- **Executive Impact Strip & Recruiter Lens** — Clickable KPI cards and domain filter pills (`Cloud & Identity`, `AI & IaC Automation`, `Security, SIEM & DR`, `Virtualization & HCI`) that dynamically spotlight relevant accomplishments across experience and skills.
-- **Command Palette (`Ctrl+K` / `⌘K`) & Interactive Architect CLI** — Keyboard-driven quick navigation plus a built-in `chad@arch:~$` terminal supporting `whoami`, `metrics`, `stack`, `experience`, `projects`, `contact`, and `help`.
-- **Open-Source Proof of Engineering** — Showcases public GitHub automation, compliance auditing, and cloud documentation repositories with live GitHub API enrichment and graceful static fallback.
-- **Dark / Light Theme & ATS-Friendly Print Mode** — Defaults to a high-contrast dark blueprint aesthetic with a one-click Light Mode toggle and `@media print` styling for clean PDF resume exports.
+- **Executive Impact Strip & Recruiter Lens** — Clickable single-line KPI cards (`20+ yrs`, `2,000+ servers`, `~$85K/yr saved`, `-30% / -40% SIEM`, `15+ hrs/wk`, `99.95% uptime & 6 clean audits`) and domain filter pills (`Cloud & Identity`, `AI & IaC Automation`, `Security, SIEM & DR`, `Virtualization & HCI`) that dynamically spotlight relevant accomplishments across experience and skills.
+- **Command Palette (`Ctrl+K` / `⌘K`) & Interactive Architect CLI** — Accessible (`role="dialog"`, `aria-modal="true"`) keyboard-driven quick navigation plus a built-in `chad@arch:~$` terminal supporting `whoami`, `metrics`, `stack`, `experience`, `projects`, `contact`, `clear`, and `help`.
+- **Open-Source Proof of Engineering** — Showcases public GitHub automation, compliance auditing, and cloud documentation repositories (`tfsmith`, `azure-health-report`, `aws-health-report`, `vmware-cis-compliance-report`, `sql-cis-compliance-report`, `my_skills`) with live GitHub API enrichment and graceful static fallback.
+- **Exact 1-Page Executive Print / PDF Mode** — Dedicated print-only resume layout (`PrintableResume.tsx`) styled via `@media print` for US Letter portrait output. Clicking **Print / Save PDF Resume** (or pressing `Ctrl+P` / `⌘P`) hides the interactive web UI and outputs a clean, single-page ATS-ready resume with navy `#1B365D` headers, section rules, right-aligned italic dates, and bolded key metrics.
+- **Adaptive Dark / Light Theme** — Defaults to a high-contrast dark blueprint aesthetic with a one-click Light Mode toggle and `prefers-reduced-motion` support.
 
 ---
 
@@ -21,8 +22,34 @@ A modern, interactive portfolio and technical resume for **Chad Rothermel** — 
 - **Framework:** React 19 + TypeScript 5.8
 - **Build Tool:** Vite 8 (Rolldown)
 - **Styling:** Tailwind CSS v4 (`@tailwindcss/vite`)
-- **Motion & Icons:** Motion (`motion/react`) + Lucide React
+- **Motion & Icons:** Motion (`motion/react`), Lucide React, custom inline SVG brand icons
 - **CI/CD & Hosting:** GitHub Actions → GitHub Pages (`https://chadrothermel-dev.github.io/`)
+
+---
+
+## Project Structure
+
+```text
+├── .github/workflows/deploy.yml   # Automated GitHub Actions build & Pages deploy
+├── public/favicon.svg             # Custom CR geometric monogram favicon
+├── index.html                     # SEO / OpenGraph metadata & Google Fonts
+└── src/
+    ├── App.tsx                    # Root shell pairing interactive UI + PrintableResume
+    ├── index.css                  # Tailwind v4 theme, blueprint grid & @media print rules
+    ├── data/
+    │   └── resumeData.ts          # Structured resume, metrics, topology & GitHub portfolio data
+    └── components/
+        ├── Navbar.tsx             # Floating glass nav, ⌘K trigger, CLI, print & theme toggle
+        ├── Hero.tsx               # Executive intro, quick-copy contact & 6-card KPI strip
+        ├── ArchitectureBlueprint.tsx # Interactive SVG hybrid-cloud topology + live inspector
+        ├── ExperienceTimeline.tsx # Recruiter Lens filterable career timeline
+        ├── SkillsMatrix.tsx       # 4-pillar capability matrix & education strip
+        ├── OpenSourceShowcase.tsx # Public GitHub repos with live star/fork stats
+        ├── CommandPalette.tsx     # ⌘K command palette + interactive CLI terminal
+        ├── PrintableResume.tsx    # Dedicated 1-page print-only executive resume layout
+        ├── Footer.tsx             # Contact CTA card & quick actions
+        └── GitHubIcon.tsx         # Custom inline GitHub SVG icon
+```
 
 ---
 
@@ -46,11 +73,19 @@ npm run preview
 
 ## Updating Content
 
-All resume content, metrics, architecture topology nodes, experience entries, skills, and featured repositories live in a single typed file:
+- **Interactive site data** (metrics, architecture nodes, experience, skills, featured repos): edit [`src/data/resumeData.ts`](src/data/resumeData.ts).
+- **Exact 1-page printed resume layout** (custom inline bolding and print-specific formatting): edit [`src/components/PrintableResume.tsx`](src/components/PrintableResume.tsx) and the `@media print` section in [`src/index.css`](src/index.css).
+- Push changes to `main` and [`.github/workflows/deploy.yml`](.github/workflows/deploy.yml) will automatically rebuild and publish to [https://chadrothermel-dev.github.io/](https://chadrothermel-dev.github.io/).
 
-- [`src/data/resumeData.ts`](src/data/resumeData.ts)
+---
 
-Push any changes to the `main` branch and [`.github/workflows/deploy.yml`](.github/workflows/deploy.yml) will automatically rebuild and publish the updated site to [https://chadrothermel-dev.github.io/](https://chadrothermel-dev.github.io/).
+## Changelog
+
+### 2026-12-16
+- **Exact 1-Page Print / PDF Resume:** Added dedicated `PrintableResume` component (`src/components/PrintableResume.tsx`) and US Letter `@media print` stylesheet in `src/index.css` so printing produces a clean single-page executive resume matching the official PDF layout (centered navy header, section bottom borders, right-aligned italic dates, and bolded metrics).
+- **Documentation:** Created and updated `README.md` with live site links, feature breakdown, project structure, update workflow, and changelog.
+- **UI Polish & Accessibility:** Tightened Hero KPI card typography (`whitespace-nowrap`) so all 6 metric cards stay single-line aligned above the fold on desktop, and added `role="dialog"` / `aria-modal="true"` to the Command Palette & CLI modal.
+- **Initial Release & GitHub Pages CI/CD:** Built and deployed the interactive portfolio with React 19, TypeScript 5.8, Vite 8, Tailwind CSS v4, Motion, Interactive Architecture Blueprint, Recruiter Lens filters, Command Palette / Engineer CLI, and automated GitHub Pages deployment.
 
 ---
 
