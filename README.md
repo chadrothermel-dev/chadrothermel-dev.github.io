@@ -84,6 +84,7 @@ npm run preview
 ## Changelog
 
 ### 2026-12-16
+- **Availability Banner Update:** Added **Senior Systems Administrator** to the hero availability badge in `src/data/resumeData.ts`.
 - **Cloudflare Web Analytics:** Added privacy-first, cookie-free Cloudflare Web Analytics beacon to `index.html` for tracking site views, referrers, and Core Web Vitals.
 - **Exact 1-Page Print / PDF Resume:** Added dedicated `PrintableResume` component (`src/components/PrintableResume.tsx`) and US Letter `@media print` stylesheet in `src/index.css` so printing produces a clean single-page executive resume matching the official PDF layout (centered navy header, section bottom borders, right-aligned italic dates, and bolded metrics).
 - **Documentation:** Created and updated `README.md` with live site links, feature breakdown, project structure, update workflow, and changelog.

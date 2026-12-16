@@ -77,7 +77,8 @@ export const PROFILE = {
   emailHref: 'mailto:crothermel@gmail.com',
   githubUsername: 'chadrothermel-dev',
   githubUrl: 'https://github.com/chadrothermel-dev',
-  availability: 'Open to Principal / Staff / Architect & Senior Cloud Infrastructure Roles',
+  availability:
+    'Open to Principal / Staff / Architect, Senior Cloud Infrastructure & Senior Systems Administrator Roles',
   summary:
     'Enterprise Systems Architect and Senior Cloud & Infrastructure Engineer with over 20 years of experience designing, migrating, securing, and automating hybrid Microsoft Azure, supporting AWS, Microsoft 365, and virtualized data center environments supporting 1,200+ users and 2,000+ servers across regulated insurance and banking sectors. Proven track record leading zero-disruption Dell Apex and cloud migrations, cutting SIEM ingestion overhead across Cribl, Elastic, and Microsoft Sentinel, securing enterprise and AI data with Microsoft Purview, automating hybrid estates with PowerShell, Terraform, Ansible, and Azure DevOps, and applying modern AI platforms (Copilot Studio, Azure AI Foundry, GitHub Copilot, Claude Code, Antigravity) to accelerate engineering and operational planning.',
 };
