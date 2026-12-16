@@ -1,0 +1,83 @@
+import { useState, useEffect } from 'react';
+import { Navbar } from './components/Navbar';
+import { Hero } from './components/Hero';
+import { ArchitectureBlueprint } from './components/ArchitectureBlueprint';
+import { ExperienceTimeline } from './components/ExperienceTimeline';
+import { SkillsMatrix } from './components/SkillsMatrix';
+import { OpenSourceShowcase } from './components/OpenSourceShowcase';
+import { Footer } from './components/Footer';
+import { CommandPalette } from './components/CommandPalette';
+import type { DomainId } from './data/resumeData';
+
+export function App() {
+  const [darkMode, setDarkMode] = useState(true);
+  const [activeDomain, setActiveDomain] = useState<DomainId>('all');
+  const [paletteOpen, setPaletteOpen] = useState(false);
+  const [paletteTab, setPaletteTab] = useState<'search' | 'terminal'>('search');
+
+  useEffect(() => {
+    const root = document.documentElement;
+    if (darkMode) {
+      root.classList.add('dark');
+    } else {
+      root.classList.remove('dark');
+    }
+  }, [darkMode]);
+
+  useEffect(() => {
+    const onKeyDown = (e: KeyboardEvent) => {
+      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
+        e.preventDefault();
+        setPaletteTab('search');
+        setPaletteOpen((prev) => !prev);
+      }
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, []);
+
+  const openPalette = (initialTab: 'search' | 'terminal' = 'search') => {
+    setPaletteTab(initialTab);
+    setPaletteOpen(true);
+  };
+
+  return (
+    <div className="min-h-screen blueprint-grid relative">
+      <Navbar
+        darkMode={darkMode}
+        onToggleTheme={() => setDarkMode((prev) => !prev)}
+        onOpenPalette={openPalette}
+      />
+
+      <main>
+        <Hero
+          onOpenTerminal={() => openPalette('terminal')}
+          onSelectDomain={setActiveDomain}
+        />
+        <ArchitectureBlueprint />
+        <ExperienceTimeline
+          activeDomain={activeDomain}
+          onSelectDomain={setActiveDomain}
+        />
+        <SkillsMatrix
+          activeDomain={activeDomain}
+          onSelectDomain={setActiveDomain}
+        />
+        <OpenSourceShowcase />
+      </main>
+
+      <Footer />
+
+      <CommandPalette
+        isOpen={paletteOpen}
+        initialTab={paletteTab}
+        darkMode={darkMode}
+        onClose={() => setPaletteOpen(false)}
+        onToggleTheme={() => setDarkMode((prev) => !prev)}
+        onSelectDomain={setActiveDomain}
+      />
+    </div>
+  );
+}
+
+export default App;
