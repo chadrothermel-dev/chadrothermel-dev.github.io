@@ -14,6 +14,7 @@ A modern, interactive portfolio and technical resume for **Chad Rothermel** — 
 - **Open-Source Proof of Engineering** — Showcases public GitHub automation, compliance auditing, and cloud documentation repositories (`tfsmith`, `azure-health-report`, `aws-health-report`, `vmware-cis-compliance-report`, `sql-cis-compliance-report`, `my_skills`) with live GitHub API enrichment and graceful static fallback.
 - **Exact 1-Page Executive Print / PDF Mode** — Dedicated print-only resume layout (`PrintableResume.tsx`) styled via `@media print` for US Letter portrait output. Clicking **Print / Save PDF Resume** (or pressing `Ctrl+P` / `⌘P`) hides the interactive web UI and outputs a clean, single-page ATS-ready resume with navy `#1B365D` headers, section rules, right-aligned italic dates, and bolded key metrics.
 - **Adaptive Dark / Light Theme** — Defaults to a high-contrast dark blueprint aesthetic with a one-click Light Mode toggle and `prefers-reduced-motion` support.
+- **Privacy-First Analytics** — Integrated with **Cloudflare Web Analytics** (zero cookies, no consent banner required) for real-time page views, referrers, and Core Web Vitals.
 
 ---
 
@@ -24,6 +25,7 @@ A modern, interactive portfolio and technical resume for **Chad Rothermel** — 
 - **Styling:** Tailwind CSS v4 (`@tailwindcss/vite`)
 - **Motion & Icons:** Motion (`motion/react`), Lucide React, custom inline SVG brand icons
 - **CI/CD & Hosting:** GitHub Actions → GitHub Pages (`https://chadrothermel-dev.github.io/`)
+- **Analytics:** Cloudflare Web Analytics (cookie-free beacon)
 
 ---
 
@@ -82,6 +84,7 @@ npm run preview
 ## Changelog
 
 ### 2026-12-16
+- **Cloudflare Web Analytics:** Added privacy-first, cookie-free Cloudflare Web Analytics beacon to `index.html` for tracking site views, referrers, and Core Web Vitals.
 - **Exact 1-Page Print / PDF Resume:** Added dedicated `PrintableResume` component (`src/components/PrintableResume.tsx`) and US Letter `@media print` stylesheet in `src/index.css` so printing produces a clean single-page executive resume matching the official PDF layout (centered navy header, section bottom borders, right-aligned italic dates, and bolded metrics).
 - **Documentation:** Created and updated `README.md` with live site links, feature breakdown, project structure, update workflow, and changelog.
 - **UI Polish & Accessibility:** Tightened Hero KPI card typography (`whitespace-nowrap`) so all 6 metric cards stay single-line aligned above the fold on desktop, and added `role="dialog"` / `aria-modal="true"` to the Command Palette & CLI modal.
