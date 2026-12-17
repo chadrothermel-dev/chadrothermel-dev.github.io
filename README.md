@@ -14,7 +14,7 @@ A modern, interactive portfolio and technical resume for **Chad Rothermel** — 
 - **Open-Source Proof of Engineering** — Showcases public GitHub automation, compliance auditing, and cloud documentation repositories (`tfsmith`, `azure-health-report`, `aws-health-report`, `vmware-cis-compliance-report`, `sql-cis-compliance-report`, `my_skills`) with live GitHub API enrichment and graceful static fallback.
 - **Exact 1-Page Executive Print / PDF Mode** — Dedicated print-only resume layout (`PrintableResume.tsx`) styled via `@media print` for US Letter portrait output. Clicking **Print / Save PDF Resume** (or pressing `Ctrl+P` / `⌘P`) hides the interactive web UI and outputs a clean, single-page ATS-ready resume with navy `#1B365D` headers, section rules, right-aligned italic dates, and bolded key metrics.
 - **Adaptive Dark / Light Theme** — Defaults to a high-contrast dark blueprint aesthetic with a one-click Light Mode toggle and `prefers-reduced-motion` support.
-- **Privacy-First Analytics** — Integrated with **Cloudflare Web Analytics** (zero cookies, no consent banner required) for real-time page views, referrers, and Core Web Vitals.
+- **Privacy-First & Edge Analytics** — Integrated with **Cloudflare Web Analytics** (cookie-free beacon) plus an optional **Cloudflare Worker + D1** logger (`analytics-worker/`) for detailed IP, ISP/company (`asOrganization`), city/region, browser/OS, UTM source, and interaction telemetry.
 
 ---
 
@@ -25,7 +25,7 @@ A modern, interactive portfolio and technical resume for **Chad Rothermel** — 
 - **Styling:** Tailwind CSS v4 (`@tailwindcss/vite`)
 - **Motion & Icons:** Motion (`motion/react`), Lucide React, custom inline SVG brand icons
 - **CI/CD & Hosting:** GitHub Actions → GitHub Pages (`https://chadrothermel-dev.github.io/`)
-- **Analytics:** Cloudflare Web Analytics (cookie-free beacon)
+- **Analytics:** Cloudflare Web Analytics + optional Cloudflare Worker & D1 SQLite visitor logger
 
 ---
 
@@ -33,11 +33,18 @@ A modern, interactive portfolio and technical resume for **Chad Rothermel** — 
 
 ```text
 ├── .github/workflows/deploy.yml   # Automated GitHub Actions build & Pages deploy
+├── analytics-worker/              # Optional Cloudflare Worker + D1 IP/browser/company logger
+│   ├── worker.js                  # Edge logger (/hit) & protected /stats dashboard
+│   ├── schema.sql                 # D1 SQLite schema for visits table
+│   ├── wrangler.toml              # Wrangler deployment configuration
+│   └── DEPLOY.md                  # Step-by-step Cloudflare Worker setup guide
 ├── public/favicon.svg             # Custom CR geometric monogram favicon
 ├── index.html                     # SEO / OpenGraph metadata & Google Fonts
 └── src/
     ├── App.tsx                    # Root shell pairing interactive UI + PrintableResume
     ├── index.css                  # Tailwind v4 theme, blueprint grid & @media print rules
+    ├── utils/
+    │   └── analytics.ts           # Non-blocking event beacon for Cloudflare Worker
     ├── data/
     │   └── resumeData.ts          # Structured resume, metrics, topology & GitHub portfolio data
     └── components/
@@ -84,6 +91,7 @@ npm run preview
 ## Changelog
 
 ### 2026-12-16
+- **Cloudflare Worker + D1 Visitor Telemetry:** Added `analytics-worker/` (`worker.js`, `schema.sql`, `wrangler.toml`, `DEPLOY.md`) and `src/utils/analytics.ts` (wired via `VITE_TRACKER_URL`) to capture visitor IP, ISP/company (`asOrganization`), city/region/country, browser/OS, UTM source, and interactive events into a private `/stats` dashboard.
 - **Availability Banner Update:** Added **Senior Systems Administrator** to the hero availability badge in `src/data/resumeData.ts`.
 - **Cloudflare Web Analytics:** Added privacy-first, cookie-free Cloudflare Web Analytics beacon to `index.html` for tracking site views, referrers, and Core Web Vitals.
 - **Exact 1-Page Print / PDF Resume:** Added dedicated `PrintableResume` component (`src/components/PrintableResume.tsx`) and US Letter `@media print` stylesheet in `src/index.css` so printing produces a clean single-page executive resume matching the official PDF layout (centered navy header, section bottom borders, right-aligned italic dates, and bolded metrics).

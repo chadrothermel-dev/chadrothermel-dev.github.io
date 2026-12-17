@@ -13,6 +13,7 @@ import {
 } from 'lucide-react';
 import { PROFILE, EXECUTIVE_METRICS, type DomainId } from '../data/resumeData';
 import { GitHubIcon } from './GitHubIcon';
+import { trackEvent } from '../utils/analytics';
 
 interface HeroProps {
   onOpenTerminal: () => void;
@@ -26,6 +27,7 @@ export function Hero({ onOpenTerminal, onSelectDomain }: HeroProps) {
     try {
       await navigator.clipboard.writeText(text);
       setCopiedField(field);
+      trackEvent('copy_contact', `/contact/${field}`);
       setTimeout(() => setCopiedField(null), 1800);
     } catch {
       // Fallback ignored
@@ -159,7 +161,10 @@ export function Hero({ onOpenTerminal, onSelectDomain }: HeroProps) {
 
             <button
               type="button"
-              onClick={() => window.print()}
+              onClick={() => {
+                trackEvent('print_resume', '/print');
+                window.print();
+              }}
               className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl font-medium text-sm bg-white dark:bg-slate-800/70 hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-200 border border-slate-300 dark:border-slate-700 transition-all cursor-pointer"
             >
               <Printer className="w-4 h-4" />

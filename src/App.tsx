@@ -8,6 +8,7 @@ import { OpenSourceShowcase } from './components/OpenSourceShowcase';
 import { Footer } from './components/Footer';
 import { CommandPalette } from './components/CommandPalette';
 import { PrintableResume } from './components/PrintableResume';
+import { trackEvent } from './utils/analytics';
 import type { DomainId } from './data/resumeData';
 
 export function App() {
@@ -15,6 +16,10 @@ export function App() {
   const [activeDomain, setActiveDomain] = useState<DomainId>('all');
   const [paletteOpen, setPaletteOpen] = useState(false);
   const [paletteTab, setPaletteTab] = useState<'search' | 'terminal'>('search');
+
+  useEffect(() => {
+    trackEvent('page_view', window.location.pathname || '/');
+  }, []);
 
   useEffect(() => {
     const root = document.documentElement;
@@ -40,6 +45,12 @@ export function App() {
   const openPalette = (initialTab: 'search' | 'terminal' = 'search') => {
     setPaletteTab(initialTab);
     setPaletteOpen(true);
+    trackEvent(initialTab === 'terminal' ? 'open_cli' : 'open_palette', `/${initialTab}`);
+  };
+
+  const handleSelectDomain = (domain: DomainId) => {
+    setActiveDomain(domain);
+    trackEvent('recruiter_lens', `/lens/${domain}`);
   };
 
   return (
@@ -54,16 +65,16 @@ export function App() {
         <main>
           <Hero
             onOpenTerminal={() => openPalette('terminal')}
-            onSelectDomain={setActiveDomain}
+            onSelectDomain={handleSelectDomain}
           />
           <ArchitectureBlueprint />
           <ExperienceTimeline
             activeDomain={activeDomain}
-            onSelectDomain={setActiveDomain}
+            onSelectDomain={handleSelectDomain}
           />
           <SkillsMatrix
             activeDomain={activeDomain}
-            onSelectDomain={setActiveDomain}
+            onSelectDomain={handleSelectDomain}
           />
           <OpenSourceShowcase />
         </main>
@@ -76,7 +87,7 @@ export function App() {
           darkMode={darkMode}
           onClose={() => setPaletteOpen(false)}
           onToggleTheme={() => setDarkMode((prev) => !prev)}
-          onSelectDomain={setActiveDomain}
+          onSelectDomain={handleSelectDomain}
         />
       </div>
 

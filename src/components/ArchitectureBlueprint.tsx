@@ -14,6 +14,7 @@ import {
   ARCHITECTURE_EDGES,
   type ArchitectureNode,
 } from '../data/resumeData';
+import { trackEvent } from '../utils/analytics';
 
 const NODE_ICONS: Record<string, typeof Cloud> = {
   'hybrid-cloud': Cloud,
@@ -53,6 +54,10 @@ const NODE_COLORS: Record<string, { stroke: string; badge: string; glow: string 
 
 export function ArchitectureBlueprint() {
   const [activeId, setActiveId] = useState<string>('virtualization-core');
+  const handleSelectNode = (id: string) => {
+    setActiveId(id);
+    trackEvent('architecture_node', `/architecture/${id}`);
+  };
   const activeNode: ArchitectureNode =
     ARCHITECTURE_NODES.find((n) => n.id === activeId) ?? ARCHITECTURE_NODES[0];
   const ActiveIcon = NODE_ICONS[activeNode.id] ?? Server;
@@ -84,7 +89,7 @@ export function ArchitectureBlueprint() {
                 <button
                   key={node.id}
                   type="button"
-                  onClick={() => setActiveId(node.id)}
+                  onClick={() => handleSelectNode(node.id)}
                   className={`px-3 py-1.5 rounded-lg text-xs font-medium transition-all cursor-pointer border ${
                     selected
                       ? 'bg-sky-600 text-white border-sky-500 shadow-sm'
@@ -187,7 +192,7 @@ export function ArchitectureBlueprint() {
                     <g
                       key={node.id}
                       transform={`translate(${node.x}, ${node.y})`}
-                      onClick={() => setActiveId(node.id)}
+                      onClick={() => handleSelectNode(node.id)}
                       className="cursor-pointer group"
                       role="button"
                       tabIndex={0}
@@ -195,7 +200,7 @@ export function ArchitectureBlueprint() {
                       onKeyDown={(e) => {
                         if (e.key === 'Enter' || e.key === ' ') {
                           e.preventDefault();
-                          setActiveId(node.id);
+                          handleSelectNode(node.id);
                         }
                       }}
                     >
