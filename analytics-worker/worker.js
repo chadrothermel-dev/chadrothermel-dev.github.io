@@ -14,6 +14,7 @@ function corsHeaders(origin) {
   const allowed = origin && ALLOWED_ORIGINS.has(origin) ? origin : 'https://chadrothermel-dev.github.io';
   return {
     'Access-Control-Allow-Origin': allowed,
+    'Access-Control-Allow-Credentials': 'true',
     'Access-Control-Allow-Methods': 'POST, OPTIONS',
     'Access-Control-Allow-Headers': 'Content-Type',
   };

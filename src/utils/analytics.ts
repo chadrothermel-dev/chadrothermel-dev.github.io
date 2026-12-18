@@ -13,17 +13,17 @@ export function trackEvent(eventType: string, path = '/'): void {
       screen: `${window.screen.width}x${window.screen.height}`,
     });
 
-    if (navigator.sendBeacon) {
-      const blob = new Blob([payload], { type: 'application/json' });
-      navigator.sendBeacon(TRACKER_URL, blob);
-      return;
-    }
-
+    // Use a simple CORS request (text/plain + credentials: 'omit') so browsers
+    // never block on a credentialed sendBeacon preflight.
     void fetch(TRACKER_URL, {
       method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
+      mode: 'cors',
+      credentials: 'omit',
+      headers: { 'Content-Type': 'text/plain;charset=UTF-8' },
       body: payload,
       keepalive: true,
+    }).catch(() => {
+      // Never disrupt UX if blocked by ad-blocker or offline
     });
   } catch {
     // Never disrupt UX if blocked by ad-blocker or offline

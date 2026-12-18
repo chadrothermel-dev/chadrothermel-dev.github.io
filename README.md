@@ -91,6 +91,7 @@ npm run preview
 ## Changelog
 
 ### 2026-12-18
+- **Visitor Logger CORS Fix:** Updated `src/utils/analytics.ts` to send preflight-free `fetch` (`credentials: 'omit'`, `text/plain`) and added `Access-Control-Allow-Credentials: true` in `analytics-worker/worker.js` so browsers never silently drop `sendBeacon` requests.
 - **Open-Source Showcase Refresh:** Added `vmware-server-builder`, `syseng-kpi-tracker`, and `cipherforge` to `OPEN_SOURCE_PROJECTS` in `src/data/resumeData.ts`, updated `my_skills` to 67 audited skills, and added TypeScript/JavaScript language indicators in `src/components/OpenSourceShowcase.tsx`.
 
 ### 2026-12-16
