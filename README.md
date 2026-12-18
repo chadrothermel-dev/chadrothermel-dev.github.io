@@ -11,7 +11,7 @@ A modern, interactive portfolio and technical resume for **Chad Rothermel** — 
 - **Interactive Enterprise Architecture Blueprint** — Clickable SVG hybrid-cloud topology spanning Hybrid Cloud & Identity (Azure Arc, AWS, Entra ID, M365, Intune), IaC & AI Automation (Terraform, PowerShell, Ansible, Azure DevOps, Copilot Studio, Azure AI Foundry), Observability & SIEM (Cribl, Sentinel, Elastic, SolarWinds), Data Security & DR (Purview, CyberArk, Rubrik, Veeam), and Virtualization & HCI (Dell Apex, VMware vSphere, VxRail).
 - **Executive Impact Strip & Recruiter Lens** — Clickable single-line KPI cards (`20+ yrs`, `2,000+ servers`, `~$85K/yr saved`, `-30% / -40% SIEM`, `15+ hrs/wk`, `99.95% uptime & 6 clean audits`) and domain filter pills (`Cloud & Identity`, `AI & IaC Automation`, `Security, SIEM & DR`, `Virtualization & HCI`) that dynamically spotlight relevant accomplishments across experience and skills.
 - **Command Palette (`Ctrl+K` / `⌘K`) & Interactive Architect CLI** — Accessible (`role="dialog"`, `aria-modal="true"`) keyboard-driven quick navigation plus a built-in `chad@arch:~$` terminal supporting `whoami`, `metrics`, `stack`, `experience`, `projects`, `contact`, `clear`, and `help`.
-- **Open-Source Proof of Engineering** — Showcases public GitHub automation, compliance auditing, and cloud documentation repositories (`tfsmith`, `azure-health-report`, `aws-health-report`, `vmware-cis-compliance-report`, `sql-cis-compliance-report`, `my_skills`) with live GitHub API enrichment and graceful static fallback.
+- **Open-Source Proof of Engineering** — Showcases 9 public GitHub automation, KPI tracking, security, compliance auditing, and cloud documentation repositories (`vmware-server-builder`, `syseng-kpi-tracker`, `cipherforge`, `tfsmith`, `azure-health-report`, `aws-health-report`, `vmware-cis-compliance-report`, `sql-cis-compliance-report`, `my_skills`) with live GitHub API enrichment and graceful static fallback.
 - **Exact 1-Page Executive Print / PDF Mode** — Dedicated print-only resume layout (`PrintableResume.tsx`) styled via `@media print` for US Letter portrait output. Clicking **Print / Save PDF Resume** (or pressing `Ctrl+P` / `⌘P`) hides the interactive web UI and outputs a clean, single-page ATS-ready resume with navy `#1B365D` headers, section rules, right-aligned italic dates, and bolded key metrics.
 - **Adaptive Dark / Light Theme** — Defaults to a high-contrast dark blueprint aesthetic with a one-click Light Mode toggle and `prefers-reduced-motion` support.
 - **Privacy-First & Edge Analytics** — Integrated with **Cloudflare Web Analytics** (cookie-free beacon) plus an optional **Cloudflare Worker + D1** logger (`analytics-worker/`) for detailed IP, ISP/company (`asOrganization`), city/region, browser/OS, UTM source, and interaction telemetry.
@@ -89,6 +89,9 @@ npm run preview
 ---
 
 ## Changelog
+
+### 2026-12-18
+- **Open-Source Showcase Refresh:** Added `vmware-server-builder`, `syseng-kpi-tracker`, and `cipherforge` to `OPEN_SOURCE_PROJECTS` in `src/data/resumeData.ts`, updated `my_skills` to 67 audited skills, and added TypeScript/JavaScript language indicators in `src/components/OpenSourceShowcase.tsx`.
 
 ### 2026-12-16
 - **Cloudflare Worker + D1 Visitor Telemetry:** Added `analytics-worker/` (`worker.js`, `schema.sql`, `wrangler.toml`, `DEPLOY.md`) and `src/utils/analytics.ts` (wired via `VITE_TRACKER_URL`) to capture visitor IP, ISP/company (`asOrganization`), city/region/country, browser/OS, UTM source, and interactive events into a private `/stats` dashboard.

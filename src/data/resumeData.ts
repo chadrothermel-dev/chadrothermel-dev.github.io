@@ -443,6 +443,33 @@ export const EDUCATION: EducationItem[] = [
 
 export const OPEN_SOURCE_PROJECTS: ProjectItem[] = [
   {
+    name: 'vmware-server-builder',
+    repo: 'chadrothermel-dev/vmware-server-builder',
+    tagline:
+      'PowerCLI + Web UI VMware vSphere server builder automating template provisioning, guest customization, and backup tagging.',
+    language: 'PowerShell',
+    category: 'virtualization',
+    highlights: ['PowerCLI + Web UI', 'vSphere Automation', 'Backup Tagging'],
+  },
+  {
+    name: 'syseng-kpi-tracker',
+    repo: 'chadrothermel-dev/syseng-kpi-tracker',
+    tagline:
+      'Local-first Systems Engineering & Project KPI Studio tracking DORA, SRE, ITIL/Security, and delivery metrics on Web & Windows.',
+    language: 'TypeScript',
+    category: 'automation',
+    highlights: ['DORA & SRE KPIs', 'ITIL & Security', 'Web + Windows App'],
+  },
+  {
+    name: 'cipherforge',
+    repo: 'chadrothermel-dev/cipherforge',
+    tagline:
+      'Creative, animated cross-platform password generator for Windows, macOS, and Linux with automated CI/CD releases.',
+    language: 'JavaScript',
+    category: 'security',
+    highlights: ['Cross-Platform', 'Automated CI/CD', 'Security Utility'],
+  },
+  {
     name: 'tfsmith',
     repo: 'chadrothermel-dev/tfsmith',
     tagline:
@@ -491,10 +518,10 @@ export const OPEN_SOURCE_PROJECTS: ProjectItem[] = [
     name: 'my_skills',
     repo: 'chadrothermel-dev/my_skills',
     tagline:
-      '39 audited AI agent skills for enterprise systems engineering, cloud architecture, security, observability, and IT operations.',
-    language: 'Markdown / AI',
+      '67 audited AI agent skills for enterprise systems engineering, cloud architecture, security, observability, and IT operations.',
+    language: 'Python',
     category: 'automation',
-    highlights: ['39 Audited Skills', 'AI Operations', 'Enterprise Runbooks'],
+    highlights: ['67 Audited Skills', 'AI Operations', 'Enterprise Runbooks'],
   },
 ];
 

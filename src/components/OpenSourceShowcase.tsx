@@ -11,6 +11,8 @@ interface LiveRepoMeta {
 const LANGUAGE_DOT: Record<string, string> = {
   Python: 'bg-amber-400',
   PowerShell: 'bg-sky-400',
+  TypeScript: 'bg-blue-500',
+  JavaScript: 'bg-yellow-400',
   'Markdown / AI': 'bg-emerald-400',
 };
 
